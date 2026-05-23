@@ -1,0 +1,38 @@
+# .renderignore – files/folders to exclude from Render's build context.
+# Syntax is the same as .gitignore.
+
+# ── Python virtual environments ────────────────────────────────────────────────
+venv/
+.venv/
+backend/venv/
+env/
+
+# ── Byte-compiled files ────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ── Local SQLite database (not used in production – RDS is used instead) ───────
+instance/
+instance/users.db
+*.db
+*.sqlite3
+
+# ── Other project sub-directories that are not part of the backend service ─────
+# (Only relevant if Render is pointed at the repo root rather than backend/)
+-/
+flask/
+flask-auth/
+auth/
+frontend/
+
+# ── Development / local config ─────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Misc ───────────────────────────────────────────────────────────────────────
+.DS_Store
+*.log
+uploads/

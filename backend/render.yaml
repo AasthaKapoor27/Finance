@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: xenvue-backend
+    runtime: python
+    region: singapore          # closest Render region to ap-south-1 (Mumbai)
+    plan: free
+
+    # ── Build ──────────────────────────────────────────────────────────────────
+    buildCommand: pip install -r requirements.txt
+
+    # ── Start ──────────────────────────────────────────────────────────────────
+    # gunicorn manages worker processes; $PORT is injected by Render at runtime.
+    startCommand: gunicorn -b 0.0.0.0:$PORT app:app
+
+    # ── Root directory ─────────────────────────────────────────────────────────
+    # Tell Render to treat the backend/ folder as the project root.
+    rootDir: backend
+
+    # ── Environment variables ──────────────────────────────────────────────────
+    # Values are intentionally left blank here – set them in the Render dashboard
+    # under Environment → Add Environment Variable, so secrets never touch Git.
+    envVars:
+      - key: DATABASE_URL
+        sync: false            # "sync: false" = Render will prompt you to set this
+
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+
+      - key: AWS_REGION
+        value: us-east-2       # safe to commit – not a secret
+
+      - key: S3_BUCKET_NAME
+        sync: false
+
+      - key: GROQ_API_KEY
+        sync: false
+
+      # Optional: override the default Groq model (llama-3.3-70b-versatile)
+      - key: GROQ_MODEL
+        value: "llama-3.3-70b-versatile"
+
+      # Render automatically sets RENDER=true in its own environment.
+      # app.py checks for this to skip loading .env locally.
+      - key: PYTHON_VERSION
+        value: "3.11.0"
